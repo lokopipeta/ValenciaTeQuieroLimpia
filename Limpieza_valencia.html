@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;App de Limpieza - El Clan&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.done { text-decoration: line-through; color: #9ca3af; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 min-h-screen pb-10"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app" class="max-w-md mx-auto bg-white min-h-screen shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="bg-indigo-600 text-white p-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-xl font-bold uppercase tracking-widest"&gt;Control de Limpieza&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="fecha-actual" class="text-indigo-200 text-sm"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-6 bg-indigo-50 border-b border-indigo-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 text-sm"&gt;Esta semana le toca a:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 id="responsable" class="text-3xl font-black text-indigo-700"&gt;---&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-bold text-gray-700 mb-4"&gt;Tareas de la semana:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul id="lista-tareas" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="seccion-feedback" class="hidden p-6 bg-green-50 border-t-2 border-green-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="font-bold text-green-800 mb-2"&gt;¡Todo limpio! 🎉&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-green-700 mb-4"&gt;Por favor, deja feedback para el compañero anterior:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="puntos" class="w-full p-2 mb-2 border rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="5"&gt;⭐⭐⭐⭐⭐ Excelente&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="4"&gt;⭐⭐⭐⭐ Muy bueno&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="3"&gt;⭐⭐⭐ Regular&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="2"&gt;⭐⭐ Malo&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="1"&gt;⭐ Pésimo&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="comentario" placeholder="¿Algún detalle para mejorar?" class="w-full p-2 border rounded mb-4"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="enviarFeedback()" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Enviar Resumen Grupal</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const participantes = ["Pipe", "Pedro", "Fran"];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const zonas = ["Living", "Pasillo", "Entrada", "Baño grande", "Baño chico", "Cocina", "Lavadero"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. Calcular responsable según la semana del año</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getSemanaDelAño() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ahora = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const inicio = new Date(ahora.getFullYear(), 0, 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dias = Math.floor((ahora - inicio) / (24 * 60 * 60 * 1000));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return Math.ceil((dias + inicio.getDay() + 1) / 7);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const numSemana = getSemanaDelAño();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const responsableIndex = numSemana % participantes.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const responsableActual = participantes[responsableIndex];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 2. Cargar datos</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('responsable').innerText = responsableActual;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('fecha-actual').innerText = "Semana " + numSemana + " del 2026";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const listaUI = document.getElementById('lista-tareas');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderTareas() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>listaUI.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let completadas = 0;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>zonas.forEach((zona, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isChecked = localStorage.getItem(`limpieza_${numSemana}_${zona}`) === 'true';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(isChecked) completadas++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>li.className = "flex items-center p-3 bg-gray-50 rounded-lg border";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="checkbox" ${isChecked ? 'checked' : ''}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>onchange="toggleZona('${zona}')"<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>class="w-6 h-6 mr-3 accent-indigo-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="${isChecked ? 'done' : ''} font-medium"&gt;${zona}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listaUI.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Mostrar feedback si terminó todo</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(completadas === zonas.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('seccion-feedback').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleZona(zona) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const key = `limpieza_${numSemana}_${zona}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const actual = localStorage.getItem(key) === 'true';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem(key, !actual);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderTareas();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function enviarFeedback() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pts = document.getElementById('puntos').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const msg = document.getElementById('comentario').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert(`RESUMEN ENVIADO A TODOS:\nSemana completada por ${responsableActual}.\nFeedback: ${pts} estrellas.\nNota: ${msg}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Aquí se integraría con un servicio de mail real si fuera necesario.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderTareas();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
